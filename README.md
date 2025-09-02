@@ -1,0 +1,2 @@
+# pickolbol
+Pickolbol browser game.
