@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Vertical Pickleball Arena</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(160deg, #1e1e1e, #2c2c2c);
+      color: #eee;
+    }
+
+    main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: calc(100% - 80px);
+      padding: 20px;
+    }
+
+    #game-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1000px;
+      height: 1000px;
+      padding: 20px;
+      background: #181818;
+      border: 2px solid #333;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 255, 100, 0.15);
+    }
+
+    canvas {
+      display: block;
+      background: transparent;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main>
+    <div id="game-container"></div>
+  </main>
+
+  <script type="module"> import './public/build.js';
+    window.initPickleball?.({
+      target: {
+        container: document.getElementById("game-container"),
+        width: 1000,
+        height: 1000
+      },
+      prefs: {
+        game: {
+          scale: 1,
+          world: {
+            gravity: -0.25,
+            bounce: 0.8,
+            airFriction: 0.99,
+            timeScale: 1
+          }
+        },
+        audio: {
+          bgm: 0.05,
+          ambience: 0.1,
+          sfx: 0.5
+        },
+        graphics: {
+          effects: {
+            enabled: true,
+            colorCorrection: {
+              brightness: 1,
+              saturation: .95
+            },
+            bloom: {
+              enabled: true,
+              threshold: 200,
+              intensity: 0.75,
+              blurAmount: 6
+            },
+            motionBlur: {
+              enabled: true,
+              intensity: .65,
+              quality: 1
+            },
+            chromaWarp: {
+              enabled: true,
+              intensity: 0,
+              shift: 25
+            },
+            fog: {
+              enabled: true,
+              fogLayer: [
+                {
+                  enabled: true,
+                  opacity: 0.25,
+                  direction: { x: 0.1, y: -0.075 },
+                  blendMode: "screen"
+                },
+                {
+                  enabled: true,
+                  opacity: 0.1,
+                  direction: { x: -.5, y: 1 },
+                  blendMode: "screen"
+                }
+              ]
+            },
+            vignette: {
+              enabled: true,
+              intensity: 0.1,
+              radius: 0.25
+            }
+          }
+        },
+      }
+    });
+  </script>
+</body>
+
+</html>
